@@ -1,0 +1,87 @@
+FILE MANIFEST — spark-financial-pipeline
+=========================================
+
+After unzipping, you should see 35 files total. Here's the full list:
+
+ROOT
+  README.md                  Main project documentation
+  RUN_ON_WINDOWS.md          Step-by-step Windows CMD guide
+  RESUME_BULLETS.md          Ready-to-paste resume bullets + talking points
+  FILE_MANIFEST.txt          This file
+  Dockerfile                 Custom Spark image build
+  docker-compose.yml         Stack definition (Spark + Kafka + Airflow)
+  requirements.txt           Python dependencies
+  .gitignore
+
+src/                         (8 files)
+  __init__.py
+  etl/
+    __init__.py
+    batch_etl.py             *** Main batch ETL pipeline (PySpark, broadcast joins, caching, ORC/Parquet)
+    data_generator.py        Synthetic financial transaction generator
+  analytics/
+    __init__.py
+    spark_sql_analytics.py   *** 7 HiveQL analytics queries with window functions
+  streaming/
+    __init__.py
+    streaming_processor.py   *** Spark Structured Streaming + Kafka fraud detection
+    kafka_producer.py        Test event publisher
+  utils/
+    __init__.py
+    spark_session.py         Configured SparkSession factory
+    schemas.py               Strict dataset schemas
+
+sql/                         (2 files)
+  create_tables.sql          Hive DDL for the data model
+  analytics_queries.sql      Standalone HiveQL reference queries
+
+airflow/dags/                (1 file)
+  financial_pipeline_dag.py  Daily orchestration DAG
+
+tests/                       (2 files)
+  __init__.py
+  test_etl.py                pytest unit tests for ETL transformations
+
+scripts/                     (6 files)
+  start_stack.bat            Build + start containers
+  stop_stack.bat             Tear down
+  run_batch.bat              Data gen + ETL + analytics
+  run_streaming.bat          Streaming consumer (Spark)
+  run_producer.bat           Kafka event producer
+  run_tests.bat              pytest runner
+
+config/                      (1 file)
+  spark-defaults.conf
+
+notebooks/                   (1 file)
+  exploratory_analysis.ipynb Jupyter notebook for ad-hoc analysis
+
+data/                        (empty dirs with .gitkeep)
+  raw/                       Where the generator writes input CSVs
+  processed/                 Where ETL writes curated Parquet/ORC
+  checkpoints/               Streaming checkpoints
+
+
+HOW TO VERIFY ALL FILES EXTRACTED
+=================================
+
+After unzipping, open Command Prompt in the project folder and run:
+
+    dir /s /b *.py
+
+You should see 15 Python files.
+
+    dir /s /b *.bat
+
+You should see 6 batch files.
+
+If you see fewer than that, your unzip tool (Windows built-in or 7-Zip
+or WinRAR) didn't fully extract. Try 7-Zip if Windows Explorer fails.
+
+
+WHAT TO READ FIRST
+==================
+
+1. RUN_ON_WINDOWS.md  ← step-by-step instructions
+2. README.md          ← architecture and what each piece does
+3. RESUME_BULLETS.md  ← bullets to copy onto your resume
