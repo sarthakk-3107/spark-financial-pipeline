@@ -83,7 +83,7 @@ Built to mirror production patterns used in financial services for fraud detecti
 - **Spark SQL**: Complex HiveQL queries with window functions, CTEs, joins
 - **Spark Structured Streaming**: Stateful aggregations, watermarking, exactly-once semantics
 
-### Performance Optimization (Citi requirement)
+### Performance Optimization 
 - Broadcast joins for small dimension tables
 - Strategic caching with `cache()` / `persist(MEMORY_AND_DISK)`
 - Partition pruning via partitioned writes (date, region)
